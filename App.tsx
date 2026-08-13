@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   StatusBar,
   ScrollView,
+  BackHandler,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
@@ -110,6 +111,54 @@ export default function App() {
     loadData();
     NotificationService.requestPermissions();
   }, [loadData]);
+
+  // Handle Android System Back Button for active modals & drawer
+  useEffect(() => {
+    const onBackPress = () => {
+      if (taskModalVisible) {
+        setTaskModalVisible(false);
+        setTaskToEdit(null);
+        return true;
+      }
+      if (categoryModalVisible) {
+        setCategoryModalVisible(false);
+        setParentCatForSub(null);
+        return true;
+      }
+      if (profileModalVisible) {
+        setProfileModalVisible(false);
+        return true;
+      }
+      if (notificationsPageVisible) {
+        setNotificationsPageVisible(false);
+        return true;
+      }
+      if (manageCategoriesVisible) {
+        setManageCategoriesVisible(false);
+        return true;
+      }
+      if (settingsVisible) {
+        setSettingsVisible(false);
+        return true;
+      }
+      if (sideDrawerVisible) {
+        setSideDrawerVisible(false);
+        return true;
+      }
+      return false; // let default back action proceed (exit app if on home screen)
+    };
+
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+    return () => backHandler.remove();
+  }, [
+    taskModalVisible,
+    categoryModalVisible,
+    profileModalVisible,
+    notificationsPageVisible,
+    manageCategoriesVisible,
+    settingsVisible,
+    sideDrawerVisible,
+  ]);
 
   // ONBOARDING SAVE
   const handleSaveOnboarding = async (name: string, imageUri: string | null) => {

@@ -8,8 +8,8 @@ import {
   TouchableWithoutFeedback,
   Image,
   Animated,
-  SafeAreaView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { UserProfile } from '../types';
@@ -53,7 +53,7 @@ export const SideDrawer: React.FC<SideDrawerProps> = ({
           <View style={styles.backdrop} />
         </TouchableWithoutFeedback>
 
-        <SafeAreaView style={styles.drawerContainer}>
+        <SafeAreaView style={styles.drawerContainer} edges={['top', 'left', 'bottom']}>
           {/* Drawer Header with Profile summary */}
           <View style={styles.drawerHeader}>
             <View style={styles.avatarBorder}>
