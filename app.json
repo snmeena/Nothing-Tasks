@@ -21,11 +21,12 @@
       },
       "package": "com.nothingtasks.app",
       "permissions": [
-        "NOTIFICATIONS",
-        "CAMERA",
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE",
-        "SCHEDULE_EXACT_ALARM"
+        "android.permission.NOTIFICATIONS",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.RECORD_AUDIO"
       ],
       "predictiveBackGestureEnabled": false
     },
@@ -40,10 +41,16 @@
           "photosPermission": "Allow Nothing Tasks to access your photo library for setting your profile picture.",
           "cameraPermission": "Allow Nothing Tasks to access your camera for taking a profile picture."
         }
-      ]
+      ],
+      "expo-splash-screen"
     ],
     "updates": {
       "fallbackToCacheTimeout": 0
+    },
+    "extra": {
+      "eas": {
+        "projectId": "cb9c9b7b-bf1b-4b5c-9096-6945efafe6f6"
+      }
     }
   }
 }
